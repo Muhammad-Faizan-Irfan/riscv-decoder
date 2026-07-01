@@ -103,6 +103,65 @@ decoded_instr_t decode_instruction(uint16_t instruction){
             break;
             
         }
+        case OP_I_ARI_TYPE:
+            decoded.imm = get_imm_i(instruction);
+            switch(decoded.funct3){
+                case 0x0:
+                    strncpy(decoded.mnemonic, "addi", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x1:
+                    strncpy(decoded.mnemonic, "slli", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x2:
+                    strncpy(decoded.mnemonic, "slti", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x3:
+                    strncpy(decoded.mnemonic, "sltiu", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x4:
+                    strncpy(decoded.mnemonic, "xori", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x5:
+                    if(decoded.funct7 == 0x00){
+                        strncpy(decoded.mnemonic, "srli", MAX_MNEMONIC_LEN - 1);
+                    } else if(decoded.funct7 == 0x20){
+                        strncpy(decoded.mnemonic, "srai", MAX_MNEMONIC_LEN - 1);
+                    }
+                    break;
+                case 0x6:
+                    strncpy(decoded.mnemonic, "ori", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x7:
+                    strncpy(decoded.mnemonic, "andi", MAX_MNEMONIC_LEN - 1);
+                    break;
+                default:
+                    strncpy(decoded.mnemonic, "UNKNOWN", MAX_MNEMONIC_LEN - 1);
+                    break;
+            }
+            break;
+        case OP_I_LOAD_TYPE:
+            decoded.imm = get_imm_i(instruction);
+            switch(decoded.funct3){
+                case 0x0:
+                    strncpy(decoded.mnemonic, "lb", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x1:
+                    strncpy(decoded.mnemonic, "lh", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x2:
+                    strncpy(decoded.mnemonic, "lw", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x4:
+                    strncpy(decoded.mnemonic, "lbu", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x5:
+                    strncpy(decoded.mnemonic, "lhu", MAX_MNEMONIC_LEN - 1);
+                    break;
+                default:
+                    strncpy(decoded.mnemonic, "UNKNOWN", MAX_MNEMONIC_LEN - 1);
+                    break;
+            }
+            break;
 
     return decoded;
 }
