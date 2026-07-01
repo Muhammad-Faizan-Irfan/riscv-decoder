@@ -102,7 +102,6 @@ decoded_instr_t decode_instruction(uint16_t instruction){
             }
             break;
             
-        }
         case OP_I_ARI_TYPE:
             decoded.imm = get_imm_i(instruction);
             switch(decoded.funct3){
@@ -162,6 +161,71 @@ decoded_instr_t decode_instruction(uint16_t instruction){
                     break;
             }
             break;
+
+         case OP_S_TYPE:
+            decoded.imm = get_imm_s(instruction);
+            switch(decoded.funct3){
+                case 0x0:
+                    strncpy(decoded.mnemonic, "sb", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x1:
+                    strncpy(decoded.mnemonic, "sh", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x2:
+                    strncpy(decoded.mnemonic, "sw", MAX_MNEMONIC_LEN - 1);
+                    break;
+                default:
+                    strncpy(decoded.mnemonic, "UNKNOWN", MAX_MNEMONIC_LEN - 1);
+                    break;
+            }
+            break;
+        case OP_B_TYPE:
+            decoded.imm = get_imm_b(instruction);
+            switch(decoded.funct3){
+                case 0x0:
+                    strncpy(decoded.mnemonic, "beq", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x1:
+                    strncpy(decoded.mnemonic, "bne", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x4:
+                    strncpy(decoded.mnemonic, "blt", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x5:
+                    strncpy(decoded.mnemonic, "bge", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x6:
+                    strncpy(decoded.mnemonic, "bltu", MAX_MNEMONIC_LEN - 1);
+                    break;
+                case 0x7:
+                    strncpy(decoded.mnemonic, "bgeu", MAX_MNEMONIC_LEN - 1);
+                    break;
+                default:
+                    strncpy(decoded.mnemonic, "UNKNOWN", MAX_MNEMONIC_LEN - 1);
+                    break;
+            }
+            break;
+
+        case OP_U_LUI_TYPE:
+            decoded.imm = get_imm_u(instruction);
+            strncpy(decoded.mnemonic, "lui", MAX_MNEMONIC_LEN - 1);
+            break;
+        case OP_U_AUIPC_TYPE:
+            decoded.imm = get_imm_u(instruction);
+            strncpy(decoded.mnemonic, "auipc", MAX_MNEMONIC_LEN - 1);
+            break;
+        case OP_J_JAL_TYPE:
+            decoded.imm = get_imm_j(instruction);
+            strncpy(decoded.mnemonic, "jal", MAX_MNEMONIC_LEN - 1);
+            break;
+        case OP_I_JALR_TYPE:
+            decoded.imm = get_imm_i(instruction);
+            strncpy(decoded.mnemonic, "jalr", MAX_MNEMONIC_LEN - 1);
+            break;
+        default:
+            strncpy(decoded.mnemonic, "UNKNOWN", MAX_MNEMONIC_LEN - 1);
+            break;    
+    }
 
     return decoded;
 }
